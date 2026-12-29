@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Wildreach Forged-Iron, Aged-Timber & Brass Palette */
+  --wr-wood-dark: #1d1510;
+  --wr-wood-mid: #2c2017;
+  --wr-wood-edge: #4e3826;
+  --wr-iron-deep: #14191e;
+  --wr-iron-mid: #232a32;
+  --wr-iron-edge: #414c58;
+  --wr-brass-dark: #7a541d;
+  --wr-brass-mid: #c69138;
+  --wr-brass-bright: #f0ca78;
+  --wr-parchment: #e9dec7;
+  --wr-parchment-dim: #a89a81;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0d1218;
+  color: var(--wr-parchment);
+  font-family: var(--font-body);
+  user-select: none;
+}
+
+button,
+input,
+.wr-slot,
+.wr-btn-brass,
+.wr-btn-iron,
+.wr-btn-danger,
+.wr-tab,
+.wr-tab-active {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.wr-game-canvas {
+  touch-action: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ==== Game UI Material Surfaces (Forged Iron / Aged Timber / Riveted Brass) ==== */
+
+.wr-panel {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 232, 196, 0.015) 0px,
+      rgba(255, 232, 196, 0.015) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(180deg, rgba(44, 34, 25, 0.96) 0%, rgba(28, 22, 17, 0.97) 100%);
+  border: 2px solid #594431;
+  box-shadow:
+    inset 0 1px 0 rgba(242, 209, 150, 0.22),
+    inset 0 -2px 0 rgba(10, 8, 6, 0.65),
+    0 0 0 2px #120d09,
+    0 12px 30px rgba(0, 0, 0, 0.65);
+  border-radius: 3px;
+}
+
+.wr-panel-iron {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    linear-gradient(180deg, rgba(34, 41, 49, 0.93) 0%, rgba(19, 24, 30, 0.95) 100%);
+  border: 2px solid #495461;
+  box-shadow:
+    inset 0 1px 0 rgba(210, 224, 238, 0.18),
+    inset 0 -2px 0 rgba(8, 10, 14, 0.72),
+    0 0 0 2px #0d1116,
+    0 8px 22px rgba(0, 0, 0, 0.55);
+  border-radius: 3px;
+}
+
+.wr-panel-inset {
+  background: linear-gradient(180deg, rgba(16, 13, 10, 0.78) 0%, rgba(24, 20, 16, 0.72) 100%);
+  border: 2px solid #35291e;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(242, 209, 150, 0.09);
+  border-radius: 2px;
+}
+
+/* Carved recessed item slot (Terraria / Rust inspired) */
+.wr-slot {
+  background: linear-gradient(145deg, #12161b 0%, #1d232b 100%);
+  border: 2px solid #3d4652;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.65);
+  border-radius: 2px;
+  transition: border-color 90ms ease;
+}
+
+.wr-slot:hover {
+  border-color: #7d6d56;
+}
+
+.wr-slot-active {
+  background: linear-gradient(145deg, #332717 0%, #4a371f 100%);
+  border: 2px solid #f0ca78;
+  box-shadow:
+    inset 0 0 6px rgba(240, 202, 120, 0.25),
+    0 0 8px rgba(230, 184, 92, 0.35);
+}
+
+/* Chiseled Brass & Iron Game Buttons */
+.wr-btn-brass {
+  background: linear-gradient(180deg, #e5b860 0%, #b9822c 100%);
+  color: #19120a;
+  border: 2px solid #f7dfa3;
+  box-shadow:
+    inset 0 -2px 0 rgba(92, 58, 14, 0.75),
+    0 3px 0 #593a10,
+    0 6px 14px rgba(0, 0, 0, 0.45);
+  border-radius: 2px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 80ms ease, filter 100ms ease, box-shadow 80ms ease;
+}
+
+.wr-btn-brass:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.wr-btn-brass:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 3px rgba(64, 38, 8, 0.65),
+    0 1px 0 #593a10;
+}
+
+.wr-btn-brass:disabled {
+  background: linear-gradient(180deg, #3c3a37 0%, #2b2926 100%);
+  border-color: #4f4b46;
+  color: #7c756c;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.wr-btn-iron {
+  background: linear-gradient(180deg, #333d48 0%, #1f262e 100%);
+  color: var(--wr-parchment);
+  border: 2px solid #526070;
+  box-shadow:
+    inset 0 1px 0 rgba(220, 232, 244, 0.16),
+    inset 0 -2px 0 rgba(8, 10, 14, 0.7),
+    0 2px 0 #0e1217;
+  border-radius: 2px;
+  transition: transform 80ms ease, border-color 100ms ease, filter 100ms ease;
+}
+
+.wr-btn-iron:hover:not(:disabled) {
+  border-color: #c69138;
+  filter: brightness(1.1);
+}
+
+.wr-btn-iron:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.wr-btn-danger {
+  background: linear-gradient(180deg, #7f2d28 0%, #521a17 100%);
+  color: #fde4e1;
+  border: 2px solid #a84942;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 200, 195, 0.2),
+    0 2px 0 #260b09;
+  border-radius: 2px;
+}
+
+.wr-tab {
+  background: linear-gradient(180deg, #211c17 0%, #16120e 100%);
+  color: #9e8f77;
+  border: 2px solid #3c3024;
+  border-radius: 2px;
+  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.wr-tab:hover {
+  color: var(--wr-parchment);
+  border-color: #6b543c;
+}
+
+.wr-tab-active {
+  background: linear-gradient(180deg, #4b3925 0%, #302418 100%);
+  color: #f6dc9b;
+  border: 2px solid #d9a448;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 178, 0.3);
+}
+
+.wr-bar-frame {
+  background: #0d1014;
+  border: 2px solid #3f464f;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.85);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* Corner rivet decorations */
+.wr-rivets {
+  position: relative;
+}
+.wr-rivets::before,
+.wr-rivets::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d6b681, #5a4224);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  z-index: 2;
+}
+.wr-rivets::before {
+  top: 5px;
+  left: 5px;
+}
+.wr-rivets::after {
+  top: 5px;
+  right: 5px;
+}
+
+/* Subtle panel & toast animations (compositor-only) */
+@keyframes wrPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.wr-pop-in {
+  animation: wrPopIn 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes wrForgeFill {
+  from {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* Scrollable drawer body optimized for Android touch scrolling */
+.wr-scroll {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.wr-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.wr-scroll::-webkit-scrollbar-track {
+  background: rgba(12, 10, 8, 0.35);
+}
+.wr-scroll::-webkit-scrollbar-thumb {
+  background: rgba(89, 68, 49, 0.72);
+  border-radius: 3px;
+}
+.wr-scroll::-webkit-scrollbar-thumb:hover {
+  background: #c69138;
+}
+
+/* Mobile landscape safe-area support */
+.wr-safe-hud {
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-right: max(12px, env(safe-area-inset-right));
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  padding-left: max(12px, env(safe-area-inset-left));
+}
+
+/* Landscape stage wrapper supporting seamless 90-deg CSS rotation */
+.wr-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0d1218;
+}
+
+.wr-stage-rotated {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100vh;
+  width: 100dvh;
+  height: 100vw;
+  height: 100dvw;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+}
+
+/* Touch control buttons styled as hammered iron/brass game pads */
+.wr-control-btn {
+  -webkit-touch-callout: none;
+  touch-action: none;
+  user-select: none;
+  background: linear-gradient(180deg, rgba(40, 48, 56, 0.88) 0%, rgba(20, 24, 29, 0.92) 100%);
+  border: 2px solid #6b7682;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.48);
+  transition: transform 60ms ease;
+}
+
+.wr-touch-deck,
+.wr-touch-deck button,
+.wr-touch-deck .wr-slot {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.wr-control-btn-brass {
+  background: linear-gradient(180deg, rgba(228, 179, 86, 0.92) 0%, rgba(168, 114, 34, 0.94) 100%);
+  border: 2px solid #fae1a4;
+  color: #19120a;
+}
+
+.wr-control-btn-atk {
+  background: linear-gradient(180deg, rgba(190, 74, 58, 0.92) 0%, rgba(128, 38, 28, 0.94) 100%);
+  border: 2px solid #f2a99b;
+  color: #fff3f0;
+}
+
+.wr-control-btn-mine {
+  background: linear-gradient(180deg, rgba(64, 92, 118, 0.92) 0%, rgba(36, 54, 72, 0.94) 100%);
+  border: 2px solid #9ec4e6;
+  color: #eff6fc;
+}
+
+.wr-control-btn-build {
+  background: linear-gradient(180deg, rgba(54, 134, 98, 0.92) 0%, rgba(30, 84, 60, 0.94) 100%);
+  border: 2px solid #8ef0c0;
+  color: #eafff4;
+}
+
+.wr-control-btn[data-pressed='true'] {
+  transform: scale(0.91);
+  filter: brightness(1.22);
+}
+
+/* Range sliders styled as forged brass tracks */
+input[type='range'].wr-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  background: #100d0a;
+  border: 2px solid #493829;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type='range'].wr-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(180deg, #f2cc7c 0%, #b8812a 100%);
+  border: 2px solid #fff0c2;
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
